@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Portfolio Generator</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="eyebrow">AI-POWERED CREATIVE TOOL</div>
+
+        <h1>Turn your story into a <span>standout portfolio.</span></h1>
+
+        <p class="intro">Upload your resume and let AI shape your experience into a polished personal website.</p>
+
+        <div class="upload_box">
+
+            <label class="file-drop" for="user_resume">
+                <span class="upload-mark">+</span>
+                <span class="file-title">Drop your resume here</span>
+                <span class="file-hint">PDF, PNG, JPG, or TXT up to 10MB</span>
+                <span class="file-name" id="file_name">No file selected</span>
+            </label>
+
+            <input
+                type="file"
+                id="user_resume"
+                accept=".txt,.pdf,.png,.jpg,.jpeg"
+            >
+
+            <input
+                type="submit"
+                id="generate_button"
+                value="Generate Portfolio"
+                onclick="send()"
+            >
+
+            <div class="loading-panel" id="loading_panel" aria-live="polite" hidden>
+                <span class="loader"></span>
+                <div>
+                    <strong id="loading_title">Reading your resume</strong>
+                    <span id="loading_message">Finding the details that make you memorable.</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+<script>
+const fileInput = document.getElementById("user_resume");
+const fileName = document.getElementById("file_name");
+const generateButton = document.getElementById("generate_button");
+const loadingPanel = document.getElementById("loading_panel");
+const loadingTitle = document.getElementById("loading_title");
+const loadingMessage = document.getElementById("loading_message");
+
+fileInput.addEventListener("change", () => {
+    fileName.textContent = fileInput.files[0]?.name || "No file selected";
+});
+
+async function send(){ 
+    const file=document.getElementById("user_resume").files[0];
+    if (!file){ 
+        alert("Please select a file (PDF, PNG, JPG, TXT, or Screenshot)");
+        return;
+    }
+    
+    const validTypes = ['.txt', '.pdf', '.png', '.jpg', '.jpeg'];
+    const fileName = file.name.toLowerCase();
+    const hasValidExtension = validTypes.some(ext => fileName.endsWith(ext));
+    
+    if (!hasValidExtension) {
+        alert("Please select a valid file type: PDF, PNG, JPG, TXT, or Screenshot");
+        return;
+    }
+    const formData=new FormData(); 
+    
+    formData.append("file", file);
+
+    generateButton.disabled = true;
+    generateButton.value = "Building your portfolio...";
+    loadingPanel.hidden = false;
+    const loadingSteps = [
+        ["Reading your resume", "Finding the details that make you memorable."],
+        ["Organizing your experience", "Turning your journey into a clear story."],
+        ["Polishing your portfolio", "Adding the final touches to your new home online."]
+    ];
+    let step = 0;
+    const loadingInterval = setInterval(() => {
+        step = (step + 1) % loadingSteps.length;
+        loadingTitle.textContent = loadingSteps[step][0];
+        loadingMessage.textContent = loadingSteps[step][1];
+    }, 1800);
+
+    try {
+        const response = await fetch("/upload",
+        { 
+            method: "POST", 
+            body: formData 
+        });
+        const result = await response.text();
+
+        clearInterval(loadingInterval);
+        document.open();
+        document.write(result);
+        document.close();
+    } catch (error) {
+        clearInterval(loadingInterval);
+        generateButton.disabled = false;
+        generateButton.value = "Generate Portfolio";
+        loadingPanel.hidden = true;
+        alert("Something went wrong while generating your portfolio. Please try again.");
+    }
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ name }} - Portfolio</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='portfolio.css') }}">
+
+</head>
+
+<body>
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<header class="hero">
+
+    <div class="hero-content">
+
+        <h1>{{ name }}</h1>
+
+        {% if headline %}
+            <p class="headline">
+                {{ headline }}
+            </p>
+        {% endif %}
+
+        <div class="hero-links">
+
+            {% if contact_and_links.linkedin %}
+                <a href="{{ contact_and_links.linkedin }}"
+                   target="_blank">
+                    LinkedIn
+                </a>
+            {% endif %}
+
+            {% if contact_and_links.github %}
+                <a href="{{ contact_and_links.github }}"
+                   target="_blank">
+                    GitHub
+                </a>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<main>
+
+
+<!-- =====================================================
+     PROFESSIONAL SUMMARY
+===================================================== -->
+
+{% if professional_summary %}
+
+<section class="section">
+
+    <h2>Professional Summary</h2>
+
+    <p class="summary">
+        {{ professional_summary }}
+    </p>
+
+</section>
+
+{% endif %}
+
+
+
+<!-- =====================================================
+     SKILLS
+===================================================== -->
+
+{% if skills %}
+
+<section class="section">
+
+    <h2>Skills</h2>
+
+    <div class="skills-container">
+
+        {% for skill in skills %}
+
+            <span class="skill">
+                {{ skill }}
+            </span>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endif %}
+
+
+
+<!-- =====================================================
+     EDUCATION
+===================================================== -->
+
+{% if education %}
+
+<section class="section">
+
+    <h2>Education</h2>
+
+    <div class="timeline">
+
+        {% for education_item in education %}
+
+        <div class="timeline-item">
+
+            <div class="timeline-dot"></div>
+
+            <div class="timeline-content">
+
+                <h3>
+                    {{ education_item.degree }}
+                </h3>
+
+                {% if education_item.institution %}
+
+                    <h4>
+                        {{ education_item.institution }}
+                    </h4>
+
+                {% endif %}
+
+                {% if education_item.year %}
+
+                    <span class="date">
+                        {{ education_item.year }}
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endif %}
+
+
+
+<!-- =====================================================
+     EXPERIENCE
+===================================================== -->
+
+{% if experience %}
+
+<section class="section">
+
+    <h2>Experience</h2>
+
+    <div class="experience-list">
+
+        {% for experience_item in experience %}
+
+        <article class="experience-card">
+
+            <div class="experience-header">
+
+                <div>
+
+                    <h3>
+                        {{ experience_item.position }}
+                    </h3>
+
+                    {% if experience_item.company %}
+
+                        <h4>
+                            {{ experience_item.company }}
+                        </h4>
+
+                    {% endif %}
+
+                </div>
+
+                {% if experience_item.duration %}
+
+                    <span class="date">
+                        {{ experience_item.duration }}
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+            {% if experience_item.description %}
+
+                <p>
+                    {{ experience_item.description }}
+                </p>
+
+            {% endif %}
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endif %}
+
+
+
+<!-- =====================================================
+     PROJECTS
+===================================================== -->
+
+{% if projects %}
+
+<section class="section">
+
+    <h2>Projects</h2>
+
+    <div class="project-grid">
+
+        {% for project in projects %}
+
+        <article class="project-card">
+
+            <!-- Project Name -->
+
+            <h3>
+                {{ project.name }}
+            </h3>
+
+
+            <!-- Project Description -->
+
+            {% if project.description %}
+
+            <p>
+                {{ project.description }}
+            </p>
+
+            {% endif %}
+
+
+            <!-- Technologies -->
+
+            {% if project.technologies %}
+
+            <div class="project-technologies">
+
+                {% for technology in project.technologies %}
+
+                    <span>
+                        {{ technology }}
+                    </span>
+
+                {% endfor %}
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- Project Link -->
+
+            {% if project.link %}
+
+            <a class="project-link"
+               href="{{ project.link }}"
+               target="_blank">
+
+                View Project →
+
+            </a>
+
+            {% endif %}
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endif %}
+
+
+
+<!-- =====================================================
+     ACHIEVEMENTS
+===================================================== -->
+
+{% if achievements %}
+
+<section class="section">
+
+    <h2>Achievements</h2>
+
+    <div class="achievement-list">
+
+        {% for achievement in achievements %}
+
+        <article class="achievement-card">
+
+            <div class="achievement-icon">
+                🏆
+            </div>
+
+            <div>
+
+                <h3>
+                    {{ achievement.title }}
+                </h3>
+
+                {% if achievement.description %}
+
+                <p>
+                    {{ achievement.description }}
+                </p>
+
+                {% endif %}
+
+            </div>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endif %}
+
+
+
+<!-- =====================================================
+     CONTACT
+===================================================== -->
+
+<section class="section contact-section">
+
+    <h2>Contact</h2>
+
+    <div class="contact-grid">
+
+
+        {% if contact_and_links.email %}
+
+        <a class="contact-card"
+           href="mailto:{{ contact_and_links.email }}">
+
+            <span class="contact-icon">
+                ✉
+            </span>
+
+            <div>
+
+                <strong>Email</strong>
+
+                <span>
+                    {{ contact_and_links.email }}
+                </span>
+
+            </div>
+
+        </a>
+
+        {% endif %}
+
+
+
+        {% if contact_and_links.phone %}
+
+        <div class="contact-card">
+
+            <span class="contact-icon">
+                ☎
+            </span>
+
+            <div>
+
+                <strong>Phone</strong>
+
+                <span>
+                    {{ contact_and_links.phone }}
+                </span>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+
+        {% if contact_and_links.linkedin %}
+
+        <a class="contact-card"
+           href="{{ contact_and_links.linkedin }}"
+           target="_blank">
+
+            <span class="contact-icon">
+                in
+            </span>
+
+            <div>
+
+                <strong>LinkedIn</strong>
+
+                <span>
+                    View Profile
+                </span>
+
+            </div>
+
+        </a>
+
+        {% endif %}
+
+
+
+        {% if contact_and_links.github %}
+
+        <a class="contact-card"
+           href="{{ contact_and_links.github }}"
+           target="_blank">
+
+            <span class="contact-icon">
+                Git
+            </span>
+
+            <div>
+
+                <strong>GitHub</strong>
+
+                <span>
+                    View Profile
+                </span>
+
+            </div>
+
+        </a>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <p>
+        © {{ name }}
+    </p>
+
+</footer>
+
+
+</body>
+</html>
